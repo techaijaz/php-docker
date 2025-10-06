@@ -1,0 +1,12 @@
+# Base image
+FROM php:8.2-apache
+
+# Copy app code into container
+COPY . /var/www/html/
+
+# Enable Apache mod_rewrite (optional, needed for frameworks)
+RUN a2enmod rewrite
+
+# Expose port 80
+EXPOSE 80
+
